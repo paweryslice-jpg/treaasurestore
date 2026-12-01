@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>treaasurestore ♡ pink paradise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff5f7;--card:#ffffff;--ink:#4a2c35;--mute:#8a6a73;--pink:#ff7a9c;--pink2:#ffd6e0;--green:#6f9c50;--green2:#e3f0d3;--line:#ffd0db;--shadow:0 6px 20px rgba(255,122,156,.18);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1a20;--card:#38232b;--ink:#ffe9ee;--mute:#d3aab5;--pink:#ff8fae;--pink2:#5a3340;--green:#9bc77a;--green2:#34452a;--line:#5a3340;--shadow:0 6px 20px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1a20;--card:#38232b;--ink:#ffe9ee;--mute:#d3aab5;--pink:#ff8fae;--pink2:#5a3340;--green:#9bc77a;--green2:#34452a;--line:#5a3340;--shadow:0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:21}
+h1,h2,h3,.logo{font-family:Fredoka,Nunito,sans-serif;margin:0}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:2px dashed var(--line)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-size:1.4rem;color:var(--pink);text-decoration:none;font-weight:600}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav a{text-decoration:none;padding:6px 12px;border-radius:99px;font-weight:700;font-size:.9rem;color:var(--mute)}
+nav a.on,nav a:hover{background:var(--pink2);color:var(--ink)}
+.wrap{max-width:1100px;margin:auto;padding:20px 16px 80px}
+.btn{border:0;background:var(--pink);color:#fff;padding:10px 18px;border-radius:99px;font:700 .95rem Nunito,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.g{background:var(--green)}.btn.o{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn.s{padding:5px 12px;font-size:.8rem}
+.btn:active{transform:scale(.97)}
+.hero{background:linear-gradient(135deg,var(--pink2),var(--green2));border-radius:28px;padding:40px 24px;text-align:center;box-shadow:var(--shadow);margin-bottom:24px}
+.hero h1{font-size:clamp(1.8rem,6vw,3rem);color:var(--pink)}
+.hero p{white-space:pre-line;font-size:1.05rem;margin:12px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+.pimg{font-size:3rem;text-align:center;background:var(--green2);border-radius:16px;padding:14px;margin-bottom:10px}
+.tag{display:inline-block;background:var(--green2);color:var(--green);font-size:.72rem;font-weight:800;padding:2px 10px;border-radius:99px;text-transform:uppercase}
+.price{color:var(--pink);font:600 1.1rem Fredoka,sans-serif}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer;font:700 .85rem Nunito,sans-serif;text-transform:capitalize}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+input,select,textarea{width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;margin:4px 0 10px}
+h2{font-size:1.5rem;margin:6px 0 12px;color:var(--pink)}
+.steps{counter-reset:s;display:grid;gap:12px}
+.steps .card{position:relative;padding-left:64px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:600 1.1rem Fredoka}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:var(--shadow)}
+.modal{position:fixed;inset:0;background:rgba(74,44,53,.5);z-index:50;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.on{display:flex}
+.box{background:var(--bg);border-radius:24px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:680px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.badge{padding:2px 10px;border-radius:99px;font-size:.75rem;font-weight:800;background:var(--pink2)}
+.badge.ok{background:var(--green2);color:var(--green)}
+.mute{color:var(--mute);font-size:.9rem}
+footer{text-align:center;color:var(--mute);padding:24px 16px 90px;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:60;display:none}
+.flip{perspective:1000px;margin-bottom:14px}
+.fi{display:grid;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;margin:0!important}
+.face.back{transform:rotateY(180deg)}
+.flip.on .front,.flip:not(.on) .back{pointer-events:none}
+body{background:radial-gradient(circle at 12% 8%,var(--pink2),transparent 42%),radial-gradient(circle at 88% 85%,var(--green2),transparent 42%),var(--bg);background-attachment:fixed}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bg span{position:absolute;opacity:.4;animation:drift ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) rotate(-10deg)}100%{transform:translate(16px,-36px) rotate(12deg)}}
+.wrap,footer{position:relative;z-index:1}
+.tk{border-radius:20px;padding:16px 18px 18px;min-height:230px;position:relative;overflow:hidden;cursor:pointer;-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
+.tk.red{background:linear-gradient(135deg,#ff7a9c,#e63e6d);color:#fff}
+.tk.cream{background:#fff6e4;color:#4a2c35}
+.stripe{position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,#ffd166 0 16px,#fff3c4 16px 32px)}
+.flip{filter:drop-shadow(0 12px 14px rgba(230,62,109,.32))}
+.brand{font:600 clamp(1.5rem,6vw,2.2rem) Fredoka,sans-serif;line-height:1.1;margin:6px 0}
+.chipy{display:inline-block;font:800 .65rem Nunito,sans-serif;letter-spacing:.08em;background:rgba(255,255,255,.25);padding:2px 10px;border-radius:99px}
+.chipy.y{background:#ffd166;color:#7a4b00;font-size:.75rem}
+.medal{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:3.2rem;border:5px solid #ffd166;box-shadow:inset 0 0 0 3px #ff7a9c;flex:none}
+.tag2{background:#fff;color:#4a2c35;border-radius:12px;padding:8px 12px;margin-top:14px;width:max-content;max-width:78%}
+.tag2 .nm{font:600 1.2rem Fredoka,sans-serif;word-break:break-word}
+.sm{font-size:.7rem;color:#8a6a73}
+.bk{display:grid;grid-template-columns:1.8fr 1fr;gap:12px;margin-top:8px}
+.ttl{font:600 1.1rem/1.2 Fredoka,sans-serif;color:#e63e6d}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.slot{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#ffe3ea;border:2px dashed #ff9db6;font-size:.95rem}
+.slot.on{background:#ff7a9c;border-style:solid;border-color:#e63e6d}
+.slot.gift{background:#ffd166;border:2px solid #e0a800;color:#7a4b00;font:800 .55rem/1 Nunito,sans-serif;text-align:center}
+.qrbox{border-left:2px dashed #ff9db6;padding-left:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+#qr{background:#fff;padding:4px;border-radius:8px;line-height:0}
+.prog{display:flex;gap:12px;align-items:center}
+.mascot{font-size:2.6rem;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bar{height:10px;border-radius:99px;background:var(--pink2);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--green));border-radius:99px;transition:width .6s}
+@media (prefers-reduced-motion:reduce){#bg span,.mascot{animation:none}.fi{transition:none}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<header><div class="bar">
+<a class="logo" href="#home" id="brand"></a>
+<nav id="nav"></nav>
+<button class="btn o s" id="theme" aria-label="Ganti tema">🌓</button>
+</div></header>
+<main class="wrap" id="view"></main>
+<footer id="foot"></footer>
+<button class="btn g fab" id="cartBtn">🛒 Keranjang (0)</button>
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ============ SUPABASE (database online) ============ */
+const SB_URL='https://tokgxuadjggfhxnrdoue.supabase.co';
+const SB_KEY='sb_publishable_GvQLhLrgym9EG1BJLW7U7g_Sa9cTyPj';   // kunci publik, aman
+/* ============ KONFIGURASI (edit di sini) ============ */
+const C={
+  name:'treaasurestore',
+  owner:'',
+  wa:'6283114862965',
+  ig:'treaasurestore',
+  email:'treasure@jongu.fun',
+  desc:'꒰ welcome to our pink paradise ꒱\nlovely items, lovely moments\nmade to make your day sweeter ♡',
+  cats:['streaming','editing','education','game'],
+  pay:['Transfer Bank','QRIS','E-Wallet'],
+  payInfo:'Detail rekening / QRIS / nomor e-wallet dikirim admin lewat WhatsApp.',
+  adminPass:'admin123'   // GANTI password ini!
+};
+const SEED=[
+ {id:1,emoji:'🎬',name:'Netflix Premium',cat:'streaming',price:35000,desc:'Akun sharing 1 profil, garansi selama periode.',on:true,opts:[{n:'1 Bulan',p:35000},{n:'3 Bulan',p:95000},{n:'6 Bulan',p:180000}]},
+ {id:2,emoji:'🎧',name:'Spotify Premium',cat:'streaming',price:20000,desc:'Upgrade akun sendiri, tanpa iklan.',on:true,opts:[{n:'1 Bulan',p:20000},{n:'3 Bulan',p:55000},{n:'12 Bulan',p:200000}]},
+ {id:3,emoji:'🍓',name:'Canva Pro',cat:'editing',price:10000,desc:'Akses template & fitur Pro penuh.',on:true,opts:[{n:'1 Bulan',p:10000},{n:'3 Bulan',p:27000},{n:'1 Tahun',p:90000}]},
+ {id:4,emoji:'✂️',name:'CapCut Pro',cat:'editing',price:25000,desc:'Edit video tanpa watermark, efek premium.',on:true,opts:[{n:'1 Minggu',p:12000},{n:'1 Bulan',p:25000},{n:'3 Bulan',p:65000}]},
+ {id:5,emoji:'📚',name:'Akun Belajar Premium',cat:'education',price:15000,desc:'Akses materi belajar premium 1 bulan.',on:true},
+ {id:6,emoji:'🎓',name:'Paket E-Book Pelajaran',cat:'education',price:12000,desc:'Kumpulan e-book siap download.',on:true},
+ {id:7,emoji:'💎',name:'Top Up Diamond Game',cat:'game',price:15000,desc:'Top up cepat, kirim ID game via WhatsApp.',on:true,opts:[{n:'50 Diamond',p:15000},{n:'100 Diamond',p:28000},{n:'250 Diamond',p:68000}]},
+ {id:8,emoji:'🎮',name:'Voucher Game 50K',cat:'game',price:50000,desc:'Voucher resmi, kode dikirim manual.',on:true}
+];
+/* ============ DATA ============ */
+let db=null,cart={},coupon=null,route='home',q='',fcat='semua',admin=false,tab='ringkasan',editId=null;
+function load(){try{db=JSON.parse(localStorage.getItem('ts_db'))}catch(e){db=null}
+ if(!db)db={products:SEED,coupons:[{code:'STRAWBERRY10',type:'pct',val:10,min:0,on:true},{code:'MATCHA5K',type:'flat',val:5000,min:30000,on:true}],orders:[],mine:[],set:{name:C.name,wa:C.wa,pass:C.adminPass}}}
+let FB=null;try{if(window.supabase)FB=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){FB=null}
+function save(){if(FB)return;try{localStorage.setItem('ts_db',JSON.stringify(db))}catch(e){}}
+load();
+if(FB)db={products:[],coupons:[],orders:[],mine:[],set:{name:C.name,wa:C.wa,pass:''}};
+const $=s=>document.querySelector(s),rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+/* ============ LAYOUT ============ */
+const PAGES=[['home','Home'],['produk','Produk'],['kategori','Kategori'],['cara','Cara Order'],['riwayat','Riwayat'],['kartu','Kartu Member'],['kontak','Hubungi Kami']];
+function shell(){
+ $('#brand').textContent='🍓 '+db.set.name;
+ $('#nav').innerHTML=PAGES.concat([['admin','Admin']]).map(p=>`<a href="#${p[0]}" class="${route===p[0]?'on':''}">${p[1]}</a>`).join('');
+ const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cartBtn').textContent=`🛒 Keranjang (${n})`;
+ $('#foot').innerHTML=`© ${new Date().getFullYear()} ${esc(db.set.name)} ♡ lovely items, lovely moments`;
+ document.title=db.set.name+' ♡ pink paradise';
+}
+function router(){route=(location.hash||'#home').slice(1);if(!PAGES.some(p=>p[0]===route)&&route!=='admin')route='home';
+ shell();({home:home,produk:produk,kategori:kategori,cara:cara,riwayat:riwayat,kartu:kartuPage,kontak:kontak,admin:adminPage})[route]();window.scrollTo(0,0)}
+addEventListener('hashchange',router);
+/* ============ HALAMAN ============ */
+function sel(id){const e=document.getElementById('v'+id);return e?e.value:0}
+function pv(id){const p=db.products.find(x=>x.id===id);$('#pr'+id).textContent=rp(p.opts[sel(id)].p)}
+function prodCard(p){const o=p.opts&&p.opts.length?p.opts:null;return `<div class="card"><div class="pimg">${esc(p.emoji)}</div><span class="tag">${esc(p.cat)}</span><h3 style="font-size:1.05rem;margin:6px 0 2px">${esc(p.name)}</h3><p class="mute" style="margin:0 0 8px">${esc(p.desc)}</p>${o?`<select id="v${p.id}" onchange="pv(${p.id})">${o.map((x,i)=>`<option value="${i}">${esc(x.n)} – ${rp(x.p)}</option>`).join('')}</select>`:''}<div class="row"><span class="price" id="pr${p.id}">${rp(o?o[0].p:p.price)}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn o s" onclick="add(${p.id})">+ Keranjang</button><button class="btn s" onclick="buy(${p.id})">Beli Langsung</button></div></div>`}
+function home(){const f=db.products.filter(p=>p.on).slice(0,4);const ic={streaming:'🎬',editing:'✂️',education:'📚',game:'🎮'};
+ $('#view').innerHTML=`<section class="hero"><h1>🍓 ${esc(db.set.name)} 🍵</h1><p>${esc(C.desc)}</p><a class="btn" href="#produk">Belanja Sekarang</a> <a class="btn g" href="#cara">Cara Order</a> <a class="btn o" href="#kartu">🎟️ Kartu Member</a></section>
+ <h2>Kategori</h2><div class="grid">${C.cats.map(c=>`<a class="card" href="#kategori" onclick="fcat='${c}'" style="text-decoration:none;text-align:center"><div class="pimg">${ic[c]||'🍓'}</div><b style="text-transform:capitalize">${esc(c)}</b></a>`).join('')}</div>
+ <h2 style="margin-top:24px">Produk Pilihan</h2><div class="grid">${f.map(prodCard).join('')}</div>
+ <h2 style="margin-top:24px">Pembayaran</h2><p>${C.pay.map(x=>`<span class="badge ok">${esc(x)}</span>`).join(' ')}</p>`}
+function produk(){$('#view').innerHTML=`<h2>Semua Produk</h2><input id="q" placeholder="🔍 Cari produk..." value="${esc(q)}"><div class="chips" id="chips"></div><div class="grid" id="pg"></div>`;
+ $('#q').oninput=e=>{q=e.target.value;grid()};grid()}
+function kategori(){produk();document.querySelector('h2').textContent='Kategori'}
+function grid(){$('#chips').innerHTML=['semua'].concat(C.cats).map(c=>`<button class="chip ${fcat===c?'on':''}" onclick="fcat='${c}';grid()">${esc(c)}</button>`).join('');
+ const l=db.products.filter(p=>p.on&&(fcat==='semua'||p.cat===fcat)&&(p.name+p.desc).toLowerCase().includes(q.toLowerCase()));
+ $('#pg').innerHTML=l.length?l.map(prodCard).join(''):'<p class="mute">Produk tidak ditemukan ✿</p>'}
+function cara(){$('#view').innerHTML=`<h2>Cara Order</h2><div class="steps">
+ <div class="card"><b>Pilih produk</b><br><span class="mute">Cari atau filter kategori, lalu tambahkan ke keranjang.</span></div>
+ <div class="card"><b>Checkout</b><br><span class="mute">Isi nama, nomor WhatsApp, pilih pembayaran, dan pakai kupon jika ada.</span></div>
+ <div class="card"><b>Kirim pesanan via WhatsApp</b><br><span class="mute">Pesanan otomatis tersimpan dan chat ke admin terbuka dengan detail lengkap.</span></div>
+ <div class="card"><b>Bayar</b><br><span class="mute">${esc(C.pay.join(', '))}. ${esc(C.payInfo)}</span></div>
+ <div class="card"><b>Terima pesanan</b><br><span class="mute">Admin mengirim produk secara manual lewat WhatsApp setelah pembayaran dikonfirmasi.</span></div></div>`}
+function kontak(){$('#view').innerHTML=`<h2>Hubungi Kami</h2><div class="grid">
+ <a class="card" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${esc(db.set.wa)}"><div class="pimg">💬</div><b>WhatsApp</b><br><span class="mute">+${esc(db.set.wa)}</span></a>
+ <a class="card" style="text-decoration:none" target="_blank" rel="noopener" href="https://instagram.com/${esc(C.ig)}"><div class="pimg">📸</div><b>Instagram</b><br><span class="mute">@${esc(C.ig)}</span></a>
+ <a class="card" style="text-decoration:none" href="mailto:${esc(C.email)}"><div class="pimg">💌</div><b>Email</b><br><span class="mute">${esc(C.email)}</span></a></div>`}
+function riwayat(){const l=mineOrders().reverse();
+ $('#view').innerHTML=`<h2>Riwayat Pesanan</h2><p class="mute">Pesanan yang dibuat dari perangkat ini. Status terbaru dikonfirmasi admin lewat WhatsApp.</p>`+(l.length?l.map(o=>`<div class="card" style="margin-bottom:12px"><div class="row"><b>${o.id}</b><span class="mute">${new Date(o.date).toLocaleString('id-ID')}</span></div>${o.items.map(i=>`<div class="mute">${esc(i.name)} × ${i.qty}</div>`).join('')}<div class="row"><b>${rp(o.total)}</b><span><span class="badge ${o.pay==='Lunas'?'ok':''}">${esc(o.pay)}</span> <span class="badge">${esc(o.status)}</span></span></div></div>`).join(''):'<p>Belum ada pesanan ♡</p>')}
+/* ============ KERANJANG & CHECKOUT ============ */
+function add(id){const k=id+':'+sel(id);cart[k]=(cart[k]||0)+1;shell();toast('Ditambahkan ke keranjang ♡')}
+function buy(id){add(id);openCart()}
+function modal(h){$('#box').innerHTML=h;$('#modal').classList.add('on')}
+function closeM(){$('#modal').classList.remove('on')}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+function items(){return Object.keys(cart).map(k=>{const a=k.split(':'),p=db.products.find(x=>x.id==a[0]),o=p&&p.opts&&p.opts[a[1]];return p&&{key:k,id:p.id,name:p.name+(o?' – '+o.n:''),price:o?o.p:p.price,qty:cart[k]}}).filter(Boolean)}
+function calc(){const it=items(),sub=it.reduce((a,i)=>a+i.price*i.qty,0);let d=0;
+ if(coupon&&sub>=coupon.min)d=coupon.type==='pct'?Math.round(sub*coupon.val/100):Math.min(coupon.val,sub);let vd=0;if(useV&&myCard&&(myCard.vouchers||0)>0){const P=prog();if(sub-d>=P.min){vd=Math.round((sub-d)*P.pct/100);if(P.max>0)vd=Math.min(vd,P.max)}}return{it,sub,d,vd,total:sub-d-vd}}
+function qty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];shell();openCart()}
+$('#cartBtn').onclick=openCart;
+function openCart(){const c=calc();
+ if(!c.it.length)return modal(`<h2>Keranjang</h2><p>Masih kosong ✿</p><button class="btn o" onclick="closeM()">Tutup</button>`);
+ modal(`<h2>Checkout 🍓</h2>${c.it.map(i=>`<div class="row"><span>${esc(i.name)}<br><span class="mute">${rp(i.price)}</span></span><span><button class="btn o s" onclick="qty('${i.key}',-1)">−</button> ${i.qty} <button class="btn o s" onclick="qty('${i.key}',1)">+</button></span></div>`).join('')}
+ ${memberBox()}<label>Kode kupon</label><div style="display:flex;gap:8px"><input id="cp" placeholder="STRAWBERRY10" value="${coupon?esc(coupon.code):''}"><button class="btn g s" style="margin:4px 0 10px" onclick="useCoupon()">Pakai</button></div>
+ <div class="row"><span>Subtotal</span><span>${rp(c.sub)}</span></div><div class="row"><span>Diskon</span><span>−${rp(c.d)}</span></div>${c.vd?`<div class="row"><span>Voucher member</span><span>−${rp(c.vd)}</span></div>`:''}<div class="row"><b>Total</b><b class="price">${rp(c.total)}</b></div>
+ <label>Nama</label><input id="cn" placeholder="Nama kamu" value="${myCard?esc(myCard.name):''}"><label>Nomor WhatsApp</label><input id="cw" inputmode="tel" placeholder="08xxxxxxxxxx" value="${myCard?esc(myCard.phone):''}">
+ <label>Metode pembayaran</label><select id="cm">${C.pay.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
+ <label>Catatan (ID game, dll)</label><textarea id="cc" rows="2"></textarea>
+ <button class="btn" style="width:100%" onclick="checkout()">Pesan via WhatsApp 💬</button> <button class="btn o s" style="margin-top:8px" onclick="closeM()">Tutup</button>`)}
+function useCoupon(){const v=$('#cp').value.trim().toUpperCase();const k=db.coupons.find(x=>x.code===v&&x.on);const s=calc().sub;
+ if(!v){coupon=null}else if(!k){coupon=null;toast('Kupon tidak valid')}else if(s<k.min){coupon=null;toast('Minimal belanja '+rp(k.min))}else{coupon=k;toast('Kupon dipakai ♡')}openCart()}
+function checkout(){const n=$('#cn').value.trim(),w=$('#cw').value.trim();if(!n||!w)return toast('Isi nama & nomor WhatsApp');
+ const c=calc(),id='TS-'+Date.now().toString().slice(-8);
+ const o={id,date:Date.now(),name:n,phone:w,method:$('#cm').value,note:$('#cc').value,items:c.it,sub:c.sub,disc:c.d,coupon:coupon?coupon.code:'',total:c.total,pay:'Belum Bayar',status:'Baru',member:myCard?myCard.id:'',vch:c.vd>0,vdisc:c.vd||0};
+ if(FB){put('orders',id,o);saveMine(o)}else{db.orders.push(o);db.mine.push(id);save()}
+ const msg=`Halo ${db.set.name} ♡\nSaya mau order:\n\nID: ${id}\nNama: ${n}\nWA: ${w}\n\n`+c.it.map(i=>`• ${i.name} × ${i.qty} = ${rp(i.price*i.qty)}`).join('\n')+`\n\nDiskon: ${rp(c.d)}${o.coupon?' ('+o.coupon+')':''}\nVoucher member: ${rp(c.vd||0)}\nTotal: ${rp(c.total)}\nMember: ${myCard?myCard.no:'-'}\nPembayaran: ${o.method}\nCatatan: ${o.note||'-'}`;
+ cart={};coupon=null;useV=false;shell();
+ modal(`<h2>Pesanan dibuat ✿</h2><p>ID pesanan <b>${id}</b>. Lanjutkan konfirmasi ke WhatsApp admin.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(db.set.wa)}?text=${encodeURIComponent(msg)}">Buka WhatsApp 💬</a> <button class="btn o" onclick="closeM()">Tutup</button>`)}
+/* ============ ADMIN ============ */
+function adminPage(){
+ if(!admin){$('#view').innerHTML=`<h2>Login Admin</h2><div class="card" style="max-width:360px">${FB?'<input id="ae" type="email" placeholder="Email admin" autocomplete="username">':''}<input id="ap" type="password" placeholder="Password admin"><button class="btn" onclick="login()">Masuk</button></div>`;return}
+ const T=['ringkasan','pesanan','produk','kupon'].concat(FB?['scanner','pelanggan','program']:[]).concat(['pengaturan']);
+ $('#view').innerHTML=`<h2>Dashboard Admin</h2><div class="chips">${T.map(t=>`<button class="chip ${tab===t?'on':''}" onclick="stopScan();tab='${t}';adminPage()">${t}</button>`).join('')}<button class="chip" onclick="logout()">keluar</button></div><div id="ad"></div>`;
+ ({ringkasan:aRing,pesanan:aPes,produk:aProd,kupon:aKup,scanner:aScan,pelanggan:aPel,program:aProg,pengaturan:aSet})[tab]()}
+function aRing(){const o=db.orders,lunas=o.filter(x=>x.pay==='Lunas');
+ $('#ad').innerHTML=`<div class="grid">${[['Total pesanan',o.length],['Belum bayar',o.filter(x=>x.pay==='Belum Bayar').length],['Lunas',lunas.length],['Pendapatan',rp(lunas.reduce((a,b)=>a+b.total,0))]].map(s=>`<div class="card"><div class="mute">${s[0]}</div><div class="price" style="font-size:1.6rem">${s[1]}</div></div>`).join('')}</div><p class="mute">${FB?'Data tersimpan online di Supabase.':'Mode lokal: data hanya di browser ini.'}</p>`}
+function aPes(){const o=db.orders.slice().reverse();const S=['Baru','Diproses','Terkirim','Selesai','Batal'],P=['Belum Bayar','Menunggu Konfirmasi','Lunas','Dibatalkan'];
+ $('#ad').innerHTML=`<div class="scroll"><table><tr><th>ID / Tanggal</th><th>Pembeli</th><th>Item</th><th>Total</th><th>Bayar</th><th>Status</th><th></th></tr>${o.map(x=>`<tr><td><b>${x.id}</b><br><span class="mute">${new Date(x.date).toLocaleDateString('id-ID')}</span></td><td>${esc(x.name)}<br><a target="_blank" rel="noopener" href="https://wa.me/${esc(x.phone.replace(/\D/g,'').replace(/^0/,'62'))}">${esc(x.phone)}</a></td><td>${x.items.map(i=>esc(i.name)+' ×'+i.qty).join('<br>')}<br><span class="mute">${esc(x.note||'')}</span>${x.member?'<br><span class="badge ok">member</span>':''}${x.vch?' <span class="badge">voucher</span>':''}${x.stamped?' <span class="badge ok">+'+x.earned+' stamp</span>':''}</td><td>${rp(x.total)}<br><span class="mute">${esc(x.method)}</span></td><td><select onchange="upd('${x.id}','pay',this.value)">${P.map(s=>`<option ${s===x.pay?'selected':''}>${s}</option>`).join('')}</select></td><td><select onchange="upd('${x.id}','status',this.value)">${S.map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn o s" onclick="delO('${x.id}')">🗑</button></td></tr>`).join('')||'<tr><td colspan="7">Belum ada pesanan</td></tr>'}</table></div>`}
+function delO(id){if(confirm('Hapus pesanan?')){db.orders=db.orders.filter(x=>x.id!==id);rem('orders',id);save();aPes()}}
+function aProd(){const e=db.products.find(p=>p.id===editId)||{emoji:'🍓',name:'',cat:C.cats[0],price:0,desc:'',on:true};
+ $('#ad').innerHTML=`${FB?'<button class="btn o s" style="margin:0 0 12px" onclick="importOld()">⬇ Impor produk lama dari Firebase</button><br>':''}${FB&&!db.products.length?'<button class="btn g" style="margin-bottom:12px" onclick="seed()">Isi produk &amp; kupon contoh</button>':''}<div class="card" style="margin-bottom:14px"><b>${editId?'Edit':'Tambah'} produk</b><input id="pe" placeholder="Emoji" value="${esc(e.emoji)}"><input id="pn" placeholder="Nama" value="${esc(e.name)}"><select id="pc">${C.cats.map(c=>`<option ${c===e.cat?'selected':''}>${esc(c)}</option>`).join('')}</select><input id="pp" type="number" placeholder="Harga dasar" value="${e.price}"><textarea id="po" rows="3" placeholder="Pilihan paket, satu per baris: Nama|Harga (contoh: 1 Bulan|35000)">${esc((e.opts||[]).map(o=>o.n+'|'+o.p).join('\n'))}</textarea><textarea id="pd" rows="2" placeholder="Deskripsi">${esc(e.desc)}</textarea><button class="btn" onclick="saveP()">Simpan</button> ${editId?'<button class="btn o" onclick="editId=null;aProd()">Batal</button>':''}</div>
+ ${db.products.map(p=>`<div class="card row" style="margin-bottom:8px"><span>${esc(p.emoji)} ${esc(p.name)} <span class="mute">· ${esc(p.cat)} · ${rp(p.price)}</span> ${p.on?'':'<span class="badge">nonaktif</span>'}</span><span><button class="btn o s" onclick="editId=${p.id};aProd()">Edit</button> <button class="btn o s" onclick="togP(${p.id})">${p.on?'Sembunyi':'Tampil'}</button> <button class="btn o s" onclick="delP(${p.id})">🗑</button></span></div>`).join('')}`}
+function saveP(){const d={emoji:$('#pe').value||'🍓',name:$('#pn').value.trim(),cat:$('#pc').value,price:+$('#pp').value||0,desc:$('#pd').value,on:true,opts:$('#po').value.split('\n').map(l=>l.split('|')).filter(a=>a[0].trim()&&+a[1]).map(a=>({n:a[0].trim(),p:+a[1]}))};if(!d.name)return toast('Nama wajib');
+ if(editId){Object.assign(db.products.find(p=>p.id===editId),d);d.id=editId}else{d.id=Date.now();db.products.push(d)}put('products',d.id,d);editId=null;save();aProd()}
+function togP(id){const p=db.products.find(x=>x.id===id);p.on=!p.on;put('products',p.id,p);save();aProd()}
+function delP(id){if(confirm('Hapus produk?')){db.products=db.products.filter(p=>p.id!==id);rem('products',id);save();aProd()}}
+function aKup(){$('#ad').innerHTML=`<div class="card" style="margin-bottom:14px"><b>Tambah kupon</b><input id="kc" placeholder="KODE"><select id="kt"><option value="pct">Persen (%)</option><option value="flat">Potongan (Rp)</option></select><input id="kv" type="number" placeholder="Nilai"><input id="km" type="number" placeholder="Minimal belanja (0 = bebas)"><button class="btn" onclick="addK()">Simpan</button></div>
+ ${db.coupons.map((k,i)=>`<div class="card row" style="margin-bottom:8px"><span><b>${esc(k.code)}</b> · ${k.type==='pct'?k.val+'%':rp(k.val)} · min ${rp(k.min)} ${k.on?'':'<span class="badge">nonaktif</span>'}</span><span><button class="btn o s" onclick="tk(${i})">${k.on?'Matikan':'Aktifkan'}</button> <button class="btn o s" onclick="dk(${i})">🗑</button></span></div>`).join('')}`}
+function addK(){const c=$('#kc').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');if(!c||!+$('#kv').value)return toast('Lengkapi data');const k={code:c,type:$('#kt').value,val:+$('#kv').value,min:+$('#km').value||0,on:true};db.coupons.push(k);put('coupons',k.code,k);save();aKup()}
+function aSet(){if(FB){$('#ad').innerHTML='<div class="card"><p>Nama toko, WhatsApp, kategori, dan metode bayar diubah di bagian <b>KONFIGURASI</b> pada kode. Password admin dikelola di Supabase (menu Authentication).</p></div>';return}$('#ad').innerHTML=`<div class="card" style="max-width:420px"><label>Nama toko</label><input id="sn" value="${esc(db.set.name)}"><label>Nomor WhatsApp (format 62...)</label><input id="sw" value="${esc(db.set.wa)}"><label>Password admin</label><input id="sp" value="${esc(db.set.pass)}"><button class="btn" onclick="saveS()">Simpan</button></div>`}
+function saveS(){db.set={name:$('#sn').value||C.name,wa:$('#sw').value.replace(/\D/g,''),pass:$('#sp').value||C.adminPass};save();shell();toast('Tersimpan ♡')}
+/* ============ TEMA ============ */
+$('#theme').onclick=()=>{const r=document.documentElement;const dark=getComputedStyle(r).colorScheme==='dark';r.setAttribute('data-theme',dark?'light':'dark')};
+/* ============ SUPABASE: sinkronisasi ============ */
+function saveMine(o){try{const a=JSON.parse(localStorage.getItem('ts_mine')||'[]');a.push(o);localStorage.setItem('ts_mine',JSON.stringify(a))}catch(e){}}
+function mineOrders(){if(FB){try{return JSON.parse(localStorage.getItem('ts_mine')||'[]')}catch(e){return []}}return db.orders.filter(o=>db.mine.includes(o.id))}
+let ordUnsub=null;
+function live(){if(route==='home')home();else if(route==='produk'||route==='kategori')grid();else if(route==='admin'&&admin&&tab==='produk'&&editId===null&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))aProd()}
+function tk(i){const k=db.coupons[i];k.on=!k.on;put('coupons',k.code,k);save();aKup()}
+function dk(i){const k=db.coupons[i];db.coupons.splice(i,1);rem('coupons',k.code);save();aKup()}
+/* ============ KARTU MEMBER / LOYALTY ============ */
+let myCard=null,selM=null,useV=false,scanner=null,cardTimer=null,admTimer=null,lastSig='';
+const DP={per:10000,need:10,pct:15,max:0,min:0};
+function prog(){return Object.assign({},DP,db.prog||{})}
+function tok(){const a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('')}
+const dispNo=id=>'TS-'+id.slice(0,6).toUpperCase();
+function normPhone(p){p=String(p||'').replace(/\D/g,'');return p.startsWith('0')?'62'+p.slice(1):p}
+function newMember(name,phone){const id=tok();return{id,no:dispNo(id),name,phone,stamps:0,totalStamps:0,vouchers:0,redeemed:0,carry:0,orders:0,spent:0,last:0,created:Date.now(),log:[]}}
+function initCard(){let id=null;try{const q=new URLSearchParams(location.search).get('m');if(q){id=q;localStorage.setItem('ts_card',q);history.replaceState(null,'',location.pathname+'#kartu')}else id=localStorage.getItem('ts_card')}catch(e){}if(id)watchCard(id)}
+function memberBox(){if(!FB)return '';if(!myCard)return '<div class="card" style="margin-bottom:10px;padding:10px"><span class="mute">Belum punya kartu member? <a href="#kartu" onclick="closeM()">Daftar di sini</a> dan kumpulkan stamp.</span></div>';
+ const v=myCard.vouchers||0,P=prog();return `<div class="card" style="margin-bottom:10px;padding:10px"><b>🍓 ${esc(myCard.name)}</b> <span class="mute">· ${myCard.stamps}/${P.need} stamp</span>${v>0?`<br><label><input type="checkbox" style="width:auto;margin:6px 6px 0 0" ${useV?'checked':''} onchange="useV=this.checked;openCart()">Pakai voucher diskon ${P.pct}% (${v} tersedia)</label>`:''}</div>`}
+function copyLink(){const l=location.origin+location.pathname+'?m='+myCard.id;try{navigator.clipboard.writeText(l).then(()=>toast('Link disalin ♡'),()=>prompt('Salin link ini:',l))}catch(e){prompt('Salin link ini:',l)}}
+function leaveCard(){if(!confirm('Keluar dari kartu di perangkat ini? Simpan dulu link kartumu.'))return;try{localStorage.removeItem('ts_card')}catch(e){}watchCard(null);kartuPage()}
+/* --- admin: member --- */
+function pick(q){q=String(q||'').trim();if(!q)return null;const L=db.members||[],u=q.toUpperCase(),p=normPhone(q);return L.find(m=>m.id===q||m.no===u)||(p.length>=9?L.find(m=>m.phone===p):null)}
+const cardWA=m=>'https://wa.me/'+m.phone+'?text='+encodeURIComponent('Halo '+m.name+' ♡ ini kartu member '+db.set.name+' kamu: '+location.origin+location.pathname+'?m='+m.id);
+function showPanel(){const e=$('#mpanel');if(!e)return;const m=(db.members||[]).find(x=>x.id===selM);if(!m){e.innerHTML='';return}const P=prog();
+ e.innerHTML=`<div class="card" style="margin-top:12px"><div class="row"><b>🍓 ${esc(m.name)}</b><span class="badge ok">${esc(m.no)}</span></div><div class="mute">${esc(m.phone)} · ${m.orders||0} order · total ${rp(m.spent)} · sisa belanja ${rp(m.carry||0)}</div><div class="row"><span class="price">${m.stamps}/${P.need} stamp</span><span>${m.vouchers>0?`<span class="badge">🎟️ ${m.vouchers} voucher</span>`:'<span class="mute">belum ada voucher</span>'}</span></div>
+ <label>Nominal belanja offline (Rp)</label><input id="nm" type="number" placeholder="mis. 37000"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn s" onclick="manualStamp()">Tambah stamp</button><button class="btn g s" ${m.vouchers>0?'':'disabled'} onclick="redeemV()">Pakai voucher</button><a class="btn o s" target="_blank" rel="noopener" href="${cardWA(m)}">Kirim kartu via WA</a></div>
+ <div style="margin-top:8px">${(m.log||[]).slice(0,5).map(l=>`<div class="mute">${new Date(l.t).toLocaleDateString('id-ID')} · ${esc(l.x)}</div>`).join('')}</div></div>`}
+function aScan(){$('#ad').innerHTML=`<div class="card"><b>Scan / cari member</b><div id="reader" style="max-width:320px;margin:8px 0"></div><button class="btn g s" id="scbtn" onclick="toggleScan()">📷 Buka kamera</button><input id="sq" placeholder="Nomor WA / kode kartu / nama" style="margin-top:10px" oninput="findM(this.value)"><div id="sres"></div>
+ <details style="margin-top:8px"><summary class="mute">Buat kartu baru</summary><input id="nn" placeholder="Nama"><input id="np" inputmode="tel" placeholder="Nomor WhatsApp"><button class="btn s" onclick="adminNew()">Buat kartu</button></details></div><div id="mpanel"></div>`;showPanel()}
+function findM(q){const h=$('#sres'),ql=q.trim().toLowerCase();if(!ql){h.innerHTML='';return}const ex=pick(q);if(ex){selM=ex.id;showPanel();h.innerHTML='';return}
+ const L=(db.members||[]).filter(m=>(m.name+m.phone+m.no).toLowerCase().includes(ql)).slice(0,6);h.innerHTML=L.length?'<div class="chips">'+L.map(m=>`<button class="chip" onclick="selM='${m.id}';showPanel()">${esc(m.name)} · ${esc(m.phone)}</button>`).join('')+'</div>':'<p class="mute">Tidak ditemukan. Buat kartu baru di bawah.</p>'}
+function toggleScan(){if(scanner){stopScan();return}if(!window.Html5Qrcode)return toast('Library scanner belum termuat');
+ scanner=new Html5Qrcode('reader');scanner.start({facingMode:'environment'},{fps:10,qrbox:220},txt=>{const m=pick(txt);if(m){selM=m.id;showPanel();toast('Member: '+m.name);stopScan()}else toast('Kartu tidak dikenal')},()=>{}).then(()=>{const b=$('#scbtn');if(b)b.textContent='⏹ Tutup kamera'}).catch(e=>{scanner=null;toast('Kamera tidak bisa dibuka')})}
+function stopScan(){if(scanner){const sc=scanner;scanner=null;sc.stop().then(()=>sc.clear()).catch(()=>{});const b=$('#scbtn');if(b)b.textContent='📷 Buka kamera'}}
+function aPel(){$('#ad').innerHTML=`<input id="ps" placeholder="🔍 Cari nama / WA / kode" oninput="plist()"><div class="scroll"><table style="min-width:520px"><tr><th>Pelanggan</th><th>Stamp</th><th>Voucher</th><th>Order</th><th>Terakhir</th></tr><tbody id="plist"></tbody></table></div><div id="mpanel"></div>`;plist();showPanel()}
+function plist(){const e=$('#plist');if(!e)return;const q=($('#ps')?$('#ps').value:'').toLowerCase(),P=prog();const L=(db.members||[]).filter(m=>(m.name+m.phone+m.no).toLowerCase().includes(q));
+ e.innerHTML=L.map(m=>`<tr style="cursor:pointer;${m.id===selM?'background:var(--green2)':''}" onclick="selM='${m.id}';plist();showPanel()"><td><b>${esc(m.name)}</b><br><span class="mute">${esc(m.phone)} · ${esc(m.no)}</span></td><td>${m.stamps}/${P.need}</td><td>${m.vouchers||0}</td><td>${m.orders||0}</td><td>${m.last?new Date(m.last).toLocaleDateString('id-ID'):'-'}</td></tr>`).join('')||'<tr><td colspan="5">Belum ada member</td></tr>'}
+function aProg(){const P=prog();$('#ad').innerHTML=`<div class="card" style="max-width:460px"><b>Aturan program</b><label>Rupiah per 1 stamp</label><input id="g1" type="number" value="${P.per}"><label>Stamp untuk 1 voucher</label><input id="g2" type="number" value="${P.need}"><label>Diskon voucher (%)</label><input id="g3" type="number" value="${P.pct}"><label>Maksimal potongan Rp (0 = tanpa batas)</label><input id="g4" type="number" value="${P.max}"><label>Minimal belanja untuk pakai voucher Rp (0 = tanpa minimal)</label><input id="g5" type="number" value="${P.min}"><button class="btn" onclick="saveProg()">Simpan</button></div>
+ <div class="card" style="margin-top:12px;max-width:460px"><b>Contoh perhitungan</b>${[37000,45000,120000].map(n=>`<div class="row"><span>Belanja ${rp(n)}</span><span>+${Math.floor(n/P.per)} stamp</span></div>`).join('')}<p class="mute">${P.need} stamp = voucher diskon ${P.pct}%. Sisa belanja yang belum cukup 1 stamp otomatis dibawa ke pesanan berikutnya.</p></div>`}
+/* ============ SUPABASE: pemetaan & fungsi data ============ */
+const P2=r=>({id:+r.id,emoji:r.emoji,name:r.name,cat:r.cat,price:r.price,desc:r.descr||'',on:r.active!==false,opts:r.opts||[]});
+const P2db=p=>({id:p.id,emoji:p.emoji,name:p.name,cat:p.cat,price:p.price,descr:p.desc,active:p.on!==false,opts:p.opts||[]});
+const K2=r=>({code:r.code,type:r.kind,val:r.val,min:r.min_buy||0,on:r.active!==false});
+const K2db=k=>({code:k.code,kind:k.type,val:k.val,min_buy:k.min||0,active:k.on!==false});
+const O2=r=>({id:r.id,date:+r.ts,name:r.name,phone:r.phone,method:r.method,note:r.note||'',items:r.items||[],sub:r.sub,disc:r.disc,coupon:r.coupon||'',total:r.total,pay:r.pay,status:r.status,member:r.member||'',vch:!!r.vch,vdisc:r.vdisc||0,stamped:!!r.stamped,earned:r.earned||0});
+const O2db=o=>({id:o.id,ts:o.date,name:o.name,phone:o.phone,method:o.method,note:o.note,items:o.items,sub:o.sub,disc:o.disc,coupon:o.coupon,total:o.total,pay:o.pay,status:o.status,member:o.member||null,vch:!!o.vch,vdisc:o.vdisc||0,stamped:false,earned:0});
+const M2=r=>({id:r.id,no:r.card_no,name:r.name,phone:r.phone,stamps:r.stamps||0,totalStamps:r.total_stamps||0,vouchers:r.vouchers||0,redeemed:r.redeemed||0,carry:r.carry||0,orders:r.order_count||0,spent:+r.spent||0,last:+r.last_at||0,created:+r.created||0,log:r.log||[]});
+const M2db=m=>({id:m.id,card_no:m.no,name:m.name,phone:m.phone,stamps:m.stamps,total_stamps:m.totalStamps,vouchers:m.vouchers,redeemed:m.redeemed,carry:m.carry||0,order_count:m.orders,spent:m.spent,last_at:m.last,created:m.created,log:m.log});
+function upM(x,ch,txt){const n=Object.assign({},x,ch);n.log=[{t:Date.now(),x:txt}].concat(x.log||[]).slice(0,20);const d=M2db(n);['id','card_no','name','phone','created'].forEach(k=>delete d[k]);return d}
+function put(col,id,data){if(!FB)return;let q;
+ if(col==='orders')q=FB.from('orders').insert(O2db(data));
+ else if(col==='members')q=FB.from('members').insert(M2db(data));
+ else if(col==='coupons')q=FB.from('coupons').upsert(K2db(data));
+ else q=FB.from('products').upsert(P2db(data));
+ return q.then(r=>{if(r.error)toast('Gagal simpan: '+r.error.message);return r})}
+function rem(col,id){if(!FB)return;return FB.from(col).delete().eq(col==='coupons'?'code':'id',id).then(r=>{if(r.error)toast('Gagal hapus: '+r.error.message)})}
+function seed(){FB.from('products').upsert(SEED.map(P2db)).then(r=>{if(r.error){toast('Gagal: '+r.error.message);return}
+ return FB.from('coupons').upsert([{code:'STRAWBERRY10',type:'pct',val:10,min:0,on:true},{code:'MATCHA5K',type:'flat',val:5000,min:30000,on:true}].map(K2db))}).then(()=>{toast('Data contoh dikirim ♡');loadPublic()})}
+async function loadPublic(){if(!FB)return;
+ const[a,b,c]=await Promise.all([FB.from('products').select('*').order('id'),FB.from('coupons').select('*'),FB.from('settings').select('*').eq('key','program')]);
+ if(a.error){toast('Gagal memuat produk: '+a.error.message);return}
+ const prods=a.data.map(P2),cps=b.error?db.coupons:b.data.map(K2),pg=c.error?db.prog:(c.data[0]?c.data[0].value:null);
+ const sig=JSON.stringify([prods,cps,pg]);if(sig===lastSig)return;lastSig=sig;
+ db.products=prods;db.coupons=cps;db.prog=pg;live();if(route==='kartu')kartuPage()}
+async function loadOrders(){const r=await FB.from('orders').select('*').order('ts');if(r.error)return toast('Gagal memuat pesanan');
+ db.orders=r.data.map(O2);if(route==='admin'&&admin&&(tab==='pesanan'||tab==='ringkasan')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))adminPage()}
+async function loadMembers(){const r=await FB.from('members').select('*');if(r.error)return toast('Gagal memuat member');
+ db.members=r.data.map(M2).sort((a,b)=>(b.last||b.created||0)-(a.last||a.created||0));
+ if(route==='admin'&&admin){if(tab==='pelanggan'){plist();showPanel()}else if(tab==='scanner')showPanel()}}
+function startAdmin(){loadOrders();loadMembers();if(!admTimer)admTimer=setInterval(()=>{if(!document.hidden&&admin){loadOrders();loadMembers()}},10000)}
+function stopAdmin(){if(admTimer){clearInterval(admTimer);admTimer=null}db.orders=[];db.members=[]}
+async function checkAdmin(session){
+ if(!session){admin=false;stopAdmin();if(route==='admin')adminPage();return}
+ const r=await FB.rpc('is_admin');
+ if(r.data===true){admin=true;startAdmin()}else{admin=false;toast('Akun ini bukan admin');await FB.auth.signOut();stopAdmin()}
+ if(route==='admin')adminPage()}
+function login(){if(FB)return FB.auth.signInWithPassword({email:$('#ae').value.trim(),password:$('#ap').value}).then(r=>{if(r.error)toast('Email atau password salah')});if($('#ap').value===db.set.pass){admin=true;adminPage()}else toast('Password salah')}
+function logout(){if(FB)FB.auth.signOut();else{admin=false;adminPage()}}
+function upd(id,k,v){const o=db.orders.find(x=>x.id===id);o[k]=v;save();if(!FB)return toast('Tersimpan');
+ FB.from('orders').update({[k]:v}).eq('id',id).then(r=>{if(r.error)return toast('Gagal: '+r.error.message);toast('Tersimpan');if(k==='pay'&&v==='Lunas')award(o)})}
+function joinCard(){const n=$('#mn').value.trim(),p=normPhone($('#mp').value);if(!n||p.length<9)return toast('Isi nama & nomor WhatsApp');const m=newMember(n,p);
+ FB.from('members').insert(M2db(m)).then(r=>{if(r.error)return toast('Gagal: '+r.error.message);toast('Kartu dibuat ♡');watchCard(m.id)})}
+function adminNew(){const n=$('#nn').value.trim(),p=normPhone($('#np').value);if(!n||p.length<9)return toast('Isi nama & nomor WhatsApp');const ex=(db.members||[]).find(m=>m.phone===p);if(ex){selM=ex.id;showPanel();return toast('Nomor sudah terdaftar')}
+ const m=newMember(n,p);FB.from('members').insert(M2db(m)).then(r=>{if(r.error)return toast('Gagal: '+r.error.message);selM=m.id;toast('Kartu dibuat ♡');loadMembers()})}
+async function redeemV(){if(!confirm('Pakai 1 voucher untuk member ini?'))return;
+ const r=await FB.from('members').select('*').eq('id',selM).single();if(r.error)return toast('Gagal: '+r.error.message);const x=M2(r.data);if(!(x.vouchers>0))return toast('Voucher sudah habis');
+ const u=await FB.from('members').update(upM(x,{vouchers:x.vouchers-1,redeemed:x.redeemed+1},'voucher dipakai (offline)')).eq('id',selM);
+ if(u.error)return toast('Gagal: '+u.error.message);toast('Voucher dipakai');loadMembers()}
+function saveProg(){const d={per:+$('#g1').value||10000,need:Math.max(1,+$('#g2').value||10),pct:Math.min(100,+$('#g3').value||0),max:+$('#g4').value||0,min:+$('#g5').value||0};db.prog=d;
+ FB.from('settings').upsert({key:'program',value:d}).then(r=>toast(r.error?'Gagal: '+r.error.message:'Tersimpan ♡'));aProg()}
+if(FB){loadPublic();setInterval(()=>{if(!document.hidden)loadPublic()},30000);
+ FB.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>checkAdmin(session),0)})}
+let cardFlip=false,cardSig='';
+function saveName(){const v=$('#cname').value.trim();if(!v)return toast('Nama tidak boleh kosong');
+ FB.rpc('set_member_name',{p_id:myCard.id,p_name:v}).then(r=>{if(r.error)return toast('Gagal: '+r.error.message);myCard.name=v.slice(0,30);cardSig='';toast('Nama diperbarui ♡');kartuPage()})}
+function watchCard(id){if(cardTimer){clearInterval(cardTimer);cardTimer=null}if(!id){myCard=null;return}
+ const f=()=>FB.rpc('get_member',{p_id:id}).then(r=>{if(r.error)return;const m=r.data&&r.data[0],sg=JSON.stringify(m||null);if(sg===cardSig)return;cardSig=sg;
+  if(m){myCard=M2(m);try{localStorage.setItem('ts_card',id)}catch(e){}}else{myCard=null;try{localStorage.removeItem('ts_card')}catch(e){}}
+  if(route==='kartu'){if(/INPUT/.test(document.activeElement.tagName))cardSig='';else kartuPage()}});
+ f();cardTimer=setInterval(()=>{if(!document.hidden)f()},15000)}
+async function manualStamp(){const a=+$('#nm').value;if(!a||a<0)return toast('Isi nominal belanja');const P=prog();
+ const r=await FB.from('members').select('*').eq('id',selM).single();if(r.error)return toast('Gagal: '+r.error.message);
+ const x=M2(r.data),tot=x.carry+a,sv=Math.floor(tot/P.per),cur=x.stamps+sv,nv=Math.floor(cur/P.need);
+ const u=await FB.from('members').update(upM(x,{stamps:cur%P.need,carry:tot%P.per,totalStamps:x.totalStamps+sv,vouchers:x.vouchers+nv,orders:x.orders+1,spent:x.spent+a,last:Date.now()},'+'+sv+' stamp (offline)'+(nv?' · +'+nv+' voucher':''))).eq('id',selM);
+ if(u.error)return toast('Gagal: '+u.error.message);toast(sv?'+'+sv+' stamp ditambahkan':'Sisa belanja disimpan untuk stamp berikutnya');loadMembers()}
+async function award(o){if(!FB||!o||!o.member||o.stamped)return;const P=prog();
+ const r=await FB.from('members').select('*').eq('id',o.member).single();if(r.error||!r.data)return toast('Member tidak ditemukan');
+ const x=M2(r.data),tot=x.carry+o.total,sv=Math.floor(tot/P.per),nc=tot%P.per;
+ const lock=await FB.from('orders').update({stamped:true,earned:sv}).eq('id',o.id).eq('stamped',false).select();
+ if(lock.error)return toast('Gagal stamp: '+lock.error.message);if(!lock.data.length)return;o.stamped=true;o.earned=sv;
+ const undo=()=>FB.from('orders').update({stamped:false,earned:0}).eq('id',o.id);
+ let v=x.vouchers,red=x.redeemed,warn=false;if(o.vch){if(v>0){v--;red++}else warn=true}
+ const cur=x.stamps+sv,nv=Math.floor(cur/P.need);
+ const u=await FB.from('members').update(upM(x,{stamps:cur%P.need,carry:nc,totalStamps:x.totalStamps+sv,vouchers:v+nv,redeemed:red,orders:x.orders+1,spent:x.spent+o.total,last:Date.now()},'+'+sv+' stamp ('+o.id+')'+(o.vch?' · voucher dipakai':'')+(nv?' · +'+nv+' voucher':''))).eq('id',o.member);
+ if(u.error){await undo();return toast('Gagal stamp: '+u.error.message)}
+ toast(warn?'Perhatian: voucher member sudah habis':sv?'+'+sv+' stamp untuk member ♡':'Sisa belanja disimpan untuk stamp berikutnya');loadOrders();loadMembers()}
+const FBP='treaasurestore-d1094',FBKEY='AIzaSyB2IcOauCRQerFm10kzmqvcPug1r8ymwDA';
+function fv(v){if(v==null)return null;if('stringValue'in v)return v.stringValue;if('integerValue'in v)return +v.integerValue;if('doubleValue'in v)return v.doubleValue;if('booleanValue'in v)return v.booleanValue;if('arrayValue'in v)return(v.arrayValue.values||[]).map(fv);if('mapValue'in v){const o={},f=v.mapValue.fields||{};for(const k in f)o[k]=fv(f[k]);return o}return null}
+async function fsList(col){const out=[];let tk='';do{const u='https://firestore.googleapis.com/v1/projects/'+FBP+'/databases/(default)/documents/'+col+'?pageSize=300&key='+FBKEY+(tk?'&pageToken='+encodeURIComponent(tk):'');const r=await fetch(u);if(!r.ok)throw new Error(col+' ('+r.status+')');const j=await r.json();(j.documents||[]).forEach(d=>{const o={};for(const k in(d.fields||{}))o[k]=fv(d.fields[k]);out.push(o)});tk=j.nextPageToken||''}while(tk);return out}
+async function importOld(){if(!confirm('Impor produk & kupon lama dari Firebase ke database sekarang?'))return;
+ try{const ps=await fsList('products'),ks=await fsList('coupons');if(!ps.length&&!ks.length)return toast('Tidak ada data di Firebase');
+  if(ps.length){const r=await FB.from('products').upsert(ps.map(p=>P2db(Object.assign({opts:[],on:true},p))));if(r.error)return toast('Gagal: '+r.error.message)}
+  if(ks.length){const r=await FB.from('coupons').upsert(ks.map(K2db));if(r.error)return toast('Gagal: '+r.error.message)}
+  toast('Terimpor '+ps.length+' produk & '+ks.length+' kupon ♡');lastSig='';await loadPublic();if(route==='admin'&&admin&&tab==='produk')aProd()}
+ catch(e){toast('Gagal impor: '+e.message)}}
+function flipCard(){cardFlip=!cardFlip;const e=$('#cflip');if(e)e.classList.toggle('on',cardFlip);const b=$('#flipbtn');if(b)b.textContent=cardFlip?'Lihat sisi depan':'Balik kartu'}
+const maskPhone=p=>p&&p.length>8?p.slice(0,4)+'••••'+p.slice(-4):(p||'');
+function kartuPage(){
+ if(!FB){$('#view').innerHTML='<h2>Kartu Member</h2><p class="mute">Fitur ini membutuhkan koneksi database.</p>';return}
+ const P=prog();
+ if(!myCard){$('#view').innerHTML=`<h2>Kartu Member 🍓</h2><div class="card" style="max-width:420px"><p>Kumpulkan stamp setiap belanja. Tiap ${rp(P.per)} = 1 stamp, ${P.need} stamp = voucher diskon ${P.pct}%.</p><label>Nama panggilan</label><input id="mn" maxlength="30"><label>Nomor WhatsApp</label><input id="mp" inputmode="tel" placeholder="08xxxxxxxxxx"><button class="btn" onclick="joinCard()">Buat kartu</button></div>`;return}
+ const m=myCard,carry=m.carry||0,pct=Math.min(100,Math.round(m.stamps/P.need*100));let cells='';
+ for(let i=0;i<P.need;i++){const on=i<m.stamps;cells+=`<div class="slot${on?' on':''}">${on?'🍓':''}</div>`}
+ cells+=`<div class="slot gift">${P.pct}%<br>OFF</div>`;
+ $('#view').innerHTML=`<h2>Kartu Member 🍓</h2><div style="max-width:520px;margin:auto">
+ <div class="flip ${cardFlip?'on':''}" id="cflip" onclick="flipCard()"><div class="fi">
+  <div class="face front tk red"><div class="stripe"></div><div class="row" style="align-items:center;margin-top:14px"><div><span class="chipy">NOW COLLECTING</span><div class="brand">${esc(db.set.name)}</div><span class="chipy y">Loyalty Club</span></div><div class="medal">🍓</div></div><div class="tag2"><div class="sm">Admit one · ${esc(m.no)}</div><div class="nm">${esc(m.name)}</div><div class="sm">${esc(maskPhone(m.phone))}</div></div></div>
+  <div class="face back tk cream"><div class="bk"><div><div class="ttl">Kumpulkan ${P.need} stamp,<br>dapat diskon ${P.pct}%!</div><span class="chipy y" style="margin:6px 0 10px">${rp(P.per)} = 1 stamp</span><div class="slots">${cells}</div></div><div class="qrbox"><div class="sm" style="font-weight:800;color:#e63e6d">Scan me!</div><div id="qr"></div><div class="sm">${esc(m.no)}</div></div></div></div>
+ </div></div>
+ <div style="text-align:center;margin:14px 0"><button class="btn" id="flipbtn" onclick="flipCard()">${cardFlip?'Lihat sisi depan':'Balik kartu'}</button><div class="mute" style="margin-top:4px">atau ketuk kartunya</div></div>
+ <div class="card prog"><div class="mascot">🍓</div><div style="flex:1"><b>${m.stamps}/${P.need} stamp</b> — ${Math.max(0,P.need-m.stamps)} lagi untuk diskon ${P.pct}%<div class="bar"><i style="width:${pct}%"></i></div><div class="mute" style="margin-top:6px">Sisa belanja terkumpul ${rp(carry)} (kurang ${rp(Math.max(0,P.per-carry))} lagi untuk 1 stamp)</div></div></div>
+ ${m.vouchers>0?`<div class="card" style="margin-top:12px">🎟️ Kamu punya <b>${m.vouchers} voucher</b> diskon ${P.pct}%. Pakai saat checkout.</div>`:''}
+ <div class="card" style="margin-top:12px"><b>Nama di kartu</b><input id="cname" maxlength="30" value="${esc(m.name)}" placeholder="Nama kamu"><button class="btn s" onclick="saveName()">Simpan nama</button></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button class="btn g s" onclick="copyLink()">Salin link kartu</button><button class="btn o s" onclick="leaveCard()">Keluar dari kartu</button></div>
+ <p class="mute">Simpan link kartu supaya bisa dibuka lagi di perangkat lain. Tunjukkan QR ke admin untuk menambah stamp.</p>
+ ${(m.log||[]).slice(0,8).map(l=>`<div class="mute">${new Date(l.t).toLocaleDateString('id-ID')} · ${esc(l.x)}</div>`).join('')}</div>`;
+ if(window.QRCode){try{new QRCode($('#qr'),{text:m.id,width:84,height:84})}catch(e){}}
+}
+(function(){const bg=$('#bg');if(!bg)return;const E=['🍓','🍃','♡','✦','🍵','🌸','🍓','♡'];
+ for(let i=0;i<18;i++){const sp=document.createElement('span');sp.textContent=E[i%E.length];sp.style.cssText='left:'+(Math.random()*96)+'%;top:'+(Math.random()*92)+'%;font-size:'+(14+Math.random()*26)+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+(Math.random()*10)+'s';bg.appendChild(sp)}})();
+if(FB)initCard();
+router();
+</script>
+</body>
+</html>
