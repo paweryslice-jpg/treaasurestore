@@ -758,7 +758,7 @@ function replayStamps(){if(!myCard||!(myCard.stamps>0))return toast('Belum ada s
  for(let i=0;i<24;i++){const d=document.createElement('b'),z=3+Math.random()*7;d.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(2.4+Math.random()*3)+'s;animation-delay:-'+(Math.random()*5)+'s';bg.appendChild(d)}})();
 /* ============ MUSIK & KUCING MATCHA ============ */
 /* Mau pakai lagu sendiri? Unggah filenya ke GitHub (mis. lagu.mp3) lalu isi di bawah. Kosong = musik bawaan. */
-const MUSIC_URL='';
+const MUSIC_URL='b.l.t mp3.m4a';
 let ac=null,mTimer=null,aud=null,musicOn=false;
 function synthStart(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ac=ac||new AC();if(ac.state==='suspended')ac.resume();
  const master=ac.createGain();master.gain.value=.13;master.connect(ac.destination);
